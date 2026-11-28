@@ -1,0 +1,61 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: hw-doctor
+spec:
+  version: v0.1.0
+  homepage: https://kubectl.ltd/kubectl-hw-doctor.html
+  shortDescription: Audit CPU pinning, NUMA, CFS throttling, and GPU health
+  description: |
+    kubectl hw-doctor is a zero-agent hardware and performance diagnostic plugin
+    for bare-metal Kubernetes, high-frequency CPU clusters, and NVIDIA/AMD GPU
+    nodes.
+
+    It inspects live Kubelet /proxy/configz and /proxy/metrics/cadvisor endpoints
+    (without requiring Prometheus) alongside Pod, Node, and Event states to detect:
+      - Hidden CFS CPU throttling per container in real time
+      - Broken Static CPUManager pinning (non-Guaranteed QoS or millicore limits)
+      - Unaligned NUMA TopologyManager policies & stranded 1Gi HugePages
+      - Root causes for Pending GPU pods (fragmentation, taints, missing RuntimeClass)
+      - NVML driver/library version mismatches & fatal NVIDIA Xid 79/48/63 errors
+      - Idle whole-GPU waste where NVIDIA MIG, Time-Slicing, or DRA is missing
+  caveats: |
+    Reading live Kubelet /configz and cAdvisor throttling requires RBAC get access
+    to nodes/proxy. Without nodes/proxy permission, Pod/Node/Event CPU & GPU checks
+    still execute normally.
+  platforms:
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_darwin_arm64.tar.gz
+      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      bin: kubectl-hw_doctor
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_darwin_amd64.tar.gz
+      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      bin: kubectl-hw_doctor
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_linux_amd64.tar.gz
+      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      bin: kubectl-hw_doctor
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_linux_arm64.tar.gz
+      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      bin: kubectl-hw_doctor
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_windows_amd64.zip
+      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      bin: kubectl-hw_doctor.exe
