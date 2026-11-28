@@ -5,7 +5,7 @@ metadata:
 spec:
   version: v0.1.0
   homepage: https://github.com/kubectl-ltd/kubectl-hw-doctor
-  shortDescription: Audit CPU pinning, NUMA, CFS throttling, and GPU health
+  shortDescription: Audit CPU pinning, NUMA, and GPU health
   description: |
     Zero-agent hardware and performance diagnostic tool for bare-metal
     Kubernetes, high-frequency CPU clusters, and NVIDIA/AMD GPU nodes.
