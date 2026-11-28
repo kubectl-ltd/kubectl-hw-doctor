@@ -29,33 +29,33 @@ spec:
           os: darwin
           arch: arm64
       uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_darwin_arm64.tar.gz
-      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      sha256: ea97b2a8cccb39cc0144d95a32246d5d4ae0059f8ef433830f6c3751abc9afcd
       bin: kubectl-hw_doctor
     - selector:
         matchLabels:
           os: darwin
           arch: amd64
       uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_darwin_amd64.tar.gz
-      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      sha256: 5bda477216420d096a74be01a988579391af15c602af6079bc70ac93ffc2d8e7
       bin: kubectl-hw_doctor
     - selector:
         matchLabels:
           os: linux
           arch: amd64
       uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_linux_amd64.tar.gz
-      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      sha256: cd4cea6521d677cd0d98cd32f80925e2076334211382e2624a99dfdcb1871617
       bin: kubectl-hw_doctor
     - selector:
         matchLabels:
           os: linux
           arch: arm64
       uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_linux_arm64.tar.gz
-      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      sha256: 73413c040c80e123a79720c0a2ec5a115d14d6d45a40311a60e07bd0723c3779
       bin: kubectl-hw_doctor
     - selector:
         matchLabels:
           os: windows
           arch: amd64
       uri: https://github.com/kubectl-ltd/kubectl-hw-doctor/releases/download/v0.1.0/kubectl-hw-doctor_v0.1.0_windows_amd64.zip
-      sha256: REPLACE_WITH_RELEASE_SHA256_FROM_CHECKSUMS_TXT
+      sha256: 859d99164f46a4f4f4365eb4d1dd9d39f82d1df3a0a4ed53c37032298bb651de
       bin: kubectl-hw_doctor.exe
